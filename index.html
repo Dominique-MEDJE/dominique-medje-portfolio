@@ -2185,62 +2185,56 @@
       </div>
 
       <div class="projects-stack">
-        <!-- Projet 1 -->
-        <article class="project-card">
+        <!-- Projet 01 : Imperium Bâtiment — Regroupement des 5 réalisations Marketing 360° (BTP) -->
+        <article
+          class="project-card project-card--interactive"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="imperiumModalBackdrop"
+          onclick="openProjectModal('imperiumModalBackdrop')"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProjectModal('imperiumModalBackdrop'); }"
+        >
           <div class="project-number" aria-hidden="true">01</div>
           <div class="project-content">
-            <h3 class="project-title">Audit stratégique & marque (BTP)</h3>
-            <p class="project-desc">Recommandations opérationnelles et définition de la plateforme de marque.</p>
+            <div class="project-card-top">
+              <h3 class="project-title" style="margin-bottom: 0;">Imperium Bâtiment — Pilotage Marketing Numérique 360° (BTP)</h3>
+              <span class="project-meta-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                5 livrables · Marketing 360°
+              </span>
+            </div>
+            <p class="project-desc">
+              Conduite complète d'un programme de gestion de projet marketing 360° pour l'entreprise <strong>Imperium Bâtiment</strong> (secteur BTP), couvrant 5 volets intégrés : audit stratégique &amp; plateforme de marque, plan d'action &amp; budget prévisionnel, coordination web (CDC &amp; Trello), lancement de campagne 360° produit haut de gamme (J-30/J+15) et pilotage KPI / reporting exécutif.
+            </p>
+            <div class="project-tags" aria-label="Mots-clés du projet Imperium Bâtiment">
+              <span class="project-tag">Audit &amp; Marque</span>
+              <span class="project-tag">Plan d'action &amp; Budget</span>
+              <span class="project-tag">CDC &amp; Trello</span>
+              <span class="project-tag">Campagne 360°</span>
+              <span class="project-tag">KPI &amp; Reporting</span>
+            </div>
+            <div class="project-card-footer">
+              <span class="project-card-role">Entreprise : Imperium Bâtiment (BTP) · 5 réalisations regroupées</span>
+              <button type="button" class="project-cta-btn" onclick="event.stopPropagation(); openProjectModal('imperiumModalBackdrop');">
+                Voir les 5 réalisations
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
           </div>
         </article>
 
-        <!-- Projet 2 -->
-        <article class="project-card">
-          <div class="project-number" aria-hidden="true">02</div>
-          <div class="project-content">
-            <h3 class="project-title">Plan d'action & budget (BTP)</h3>
-            <p class="project-desc">Cadrage des actions et budget prévisionnel complet.</p>
-          </div>
-        </article>
-
-        <!-- Projet 3 -->
-        <article class="project-card">
-          <div class="project-number" aria-hidden="true">03</div>
-          <div class="project-content">
-            <h3 class="project-title">Coordination web (BTP)</h3>
-            <p class="project-desc">Rédaction de CDC, pilotage Trello et templates de compte-rendu.</p>
-          </div>
-        </article>
-
-        <!-- Projet 4 -->
-        <article class="project-card">
-          <div class="project-number" aria-hidden="true">04</div>
-          <div class="project-content">
-            <h3 class="project-title">Campagne 360° produit haut de gamme</h3>
-            <p class="project-desc">Lancement événementiel/digital, J-30/J+15 et rétroplanning Excel.</p>
-          </div>
-        </article>
-
-        <!-- Projet 5 -->
-        <article class="project-card">
-          <div class="project-number" aria-hidden="true">05</div>
-          <div class="project-content">
-            <h3 class="project-title">Pilotage KPI & reporting</h3>
-            <p class="project-desc">Dashboard de suivi Excel et rapport d'analyse PowerPoint.</p>
-          </div>
-        </article>
-
-        <!-- Projet 6 : Projet IA — Commune de Kandi-Ville -->
+        <!-- Projet 02 : Projet IA — Commune de Kandi-Ville -->
         <article
           class="project-card project-card--interactive"
           role="button"
           tabindex="0"
           aria-haspopup="dialog"
           aria-controls="projectModalBackdrop"
-          onclick="openProjectModal()"
-          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProjectModal(); }"
+          onclick="openProjectModal('projectModalBackdrop')"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProjectModal('projectModalBackdrop'); }"
         >
-          <div class="project-number" aria-hidden="true">06</div>
+          <div class="project-number" aria-hidden="true">02</div>
           <div class="project-content">
             <div class="project-card-top">
               <h3 class="project-title" style="margin-bottom: 0;">Tri et réponse automatisés aux requêtes citoyennes (Kandi-Ville)</h3>
@@ -2261,7 +2255,7 @@
             </div>
             <div class="project-card-footer">
               <span class="project-card-role">Rôle : Chef du Groupe 1 (sujet A) · Projet en équipe</span>
-              <button type="button" class="project-cta-btn" onclick="event.stopPropagation(); openProjectModal();">
+              <button type="button" class="project-cta-btn" onclick="event.stopPropagation(); openProjectModal('projectModalBackdrop');">
                 Voir les détails
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </button>
@@ -2734,17 +2728,64 @@
   </div>
 
   <!-- ==========================================================================
-       MODAL / VUE DÉTAILLÉE PROJET 06 : KANDI-VILLE (IA / NLP / RAG)
+       MODAL / VUE DÉTAILLÉE PROJET 01 : IMPERIUM BÂTIMENT (MARKETING 360° BTP)
        ========================================================================== -->
-  <div class="project-modal-backdrop" id="projectModalBackdrop" onclick="closeProjectModal(event)" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+  <div class="project-modal-backdrop" id="imperiumModalBackdrop" onclick="closeProjectModal(event, 'imperiumModalBackdrop')" role="dialog" aria-modal="true" aria-labelledby="imperiumModalTitle">
     <div class="project-modal-dialog" onclick="event.stopPropagation()">
       <div class="project-modal-header">
         <div>
-          <div class="project-modal-eyebrow">Projet 06 · Formation IA (CRTN / Université de Parakou / AUF-FOAD) · Sept. 2026</div>
+          <div class="project-modal-eyebrow">Projet 01 · Entreprise Imperium Bâtiment (Secteur BTP) · Marketing 360°</div>
+          <h2 class="project-modal-title" id="imperiumModalTitle">Imperium Bâtiment — Pilotage Marketing Numérique 360°</h2>
+          <p class="project-modal-sub">Regroupement des 5 réalisations opérationnelles menées pour l'entreprise Imperium Bâtiment</p>
+        </div>
+        <button type="button" class="cert-modal-close" data-project-close onclick="closeProjectModal(null, 'imperiumModalBackdrop')" aria-label="Fermer la fiche Imperium Bâtiment">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="project-modal-body">
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Les 5 réalisations pour Imperium Bâtiment
+          </h3>
+          <ul class="project-detail-list">
+            <li><strong>01. Audit stratégique &amp; marque (BTP) :</strong> Recommandations opérationnelles et définition de la plateforme de marque d'Imperium Bâtiment.</li>
+            <li><strong>02. Plan d'action &amp; budget (BTP) :</strong> Cadrage des actions prioritaires et élaboration du budget prévisionnel complet.</li>
+            <li><strong>03. Coordination web (BTP) :</strong> Rédaction du cahier des charges (CDC), pilotage collaboratif sous Trello et templates de compte-rendu.</li>
+            <li><strong>04. Campagne 360° produit haut de gamme :</strong> Lancement événementiel et digital, découpage J-30/J+15 et rétroplanning sous Excel.</li>
+            <li><strong>05. Pilotage KPI &amp; reporting :</strong> Conception du dashboard de suivi sous Excel et rapport d'analyse exécutif sous PowerPoint.</li>
+          </ul>
+        </section>
+
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            Outils mobilisés
+          </h3>
+          <div class="project-tools-grid">
+            <span class="project-tool-pill">Excel avancé (Budget, Rétroplanning, Dashboard KPI)</span>
+            <span class="project-tool-pill">Trello (Coordination web)</span>
+            <span class="project-tool-pill">PowerPoint (Rapport d'analyse)</span>
+            <span class="project-tool-pill">Cahier des charges créatif &amp; technique</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL / VUE DÉTAILLÉE PROJET 02 : KANDI-VILLE (IA / NLP / RAG)
+       ========================================================================== -->
+  <div class="project-modal-backdrop" id="projectModalBackdrop" onclick="closeProjectModal(event, 'projectModalBackdrop')" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-dialog" onclick="event.stopPropagation()">
+      <div class="project-modal-header">
+        <div>
+          <div class="project-modal-eyebrow">Projet 02 · Formation IA (CRTN / Université de Parakou / AUF-FOAD) · Sept. 2026</div>
           <h2 class="project-modal-title" id="projectModalTitle">Tri et réponse automatisés aux requêtes citoyennes de la commune de Kandi-Ville</h2>
           <p class="project-modal-sub">Formateur : Dr Fréjus LALEYE · Rôle : Chef du Groupe 1 (sujet A), projet réalisé en équipe</p>
         </div>
-        <button type="button" class="cert-modal-close" id="projectModalCloseBtn" onclick="closeProjectModal()" aria-label="Fermer la fiche détaillée du projet">
+        <button type="button" class="cert-modal-close" id="projectModalCloseBtn" data-project-close onclick="closeProjectModal(null, 'projectModalBackdrop')" aria-label="Fermer la fiche détaillée du projet">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
@@ -3085,33 +3126,36 @@
         if (certModalBackdrop.classList.contains('active')) {
           closeCertModal();
         }
-        if (projectModalBackdrop && projectModalBackdrop.classList.contains('active')) {
-          closeProjectModal();
-        }
+        document.querySelectorAll('.project-modal-backdrop.active').forEach((modalEl) => {
+          closeProjectModal(null, modalEl.id);
+        });
       }
     });
 
-    // 4b. Modal Vue Détaillée Projet (Kandi-Ville)
-    const projectModalBackdrop = document.getElementById('projectModalBackdrop');
-    const projectModalCloseBtn = document.getElementById('projectModalCloseBtn');
+    // 4b. Modales Vue Détaillée Projets (Imperium Bâtiment & Kandi-Ville)
     let lastProjectTrigger = null;
 
-    function openProjectModal() {
-      if (!projectModalBackdrop) return;
+    function openProjectModal(modalId) {
+      const targetId = modalId || 'projectModalBackdrop';
+      const modalEl = document.getElementById(targetId);
+      if (!modalEl) return;
       lastProjectTrigger = document.activeElement;
-      projectModalBackdrop.classList.add('active');
+      modalEl.classList.add('active');
       document.body.style.overflow = 'hidden';
-      const bodyEl = projectModalBackdrop.querySelector('.project-modal-body');
+      const bodyEl = modalEl.querySelector('.project-modal-body');
       if (bodyEl) bodyEl.scrollTop = 0;
-      if (projectModalCloseBtn) projectModalCloseBtn.focus();
+      const closeBtn = modalEl.querySelector('[data-project-close]');
+      if (closeBtn) closeBtn.focus();
     }
 
-    function closeProjectModal(e) {
-      if (!projectModalBackdrop) return;
-      if (e && e.target !== projectModalBackdrop && !e.target.closest('#projectModalCloseBtn')) {
+    function closeProjectModal(e, modalId) {
+      const targetId = modalId || 'projectModalBackdrop';
+      const modalEl = document.getElementById(targetId);
+      if (!modalEl) return;
+      if (e && e.target !== modalEl && !e.target.closest('[data-project-close]')) {
         return;
       }
-      projectModalBackdrop.classList.remove('active');
+      modalEl.classList.remove('active');
       document.body.style.overflow = '';
       if (lastProjectTrigger && typeof lastProjectTrigger.focus === 'function') {
         lastProjectTrigger.focus();
