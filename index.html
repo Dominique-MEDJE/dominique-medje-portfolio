@@ -664,7 +664,424 @@
     .project-desc {
       font-size: 13.5px;
       color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Carte projet enrichie (cliquable avec mots-clés & vue détaillée) */
+    .project-card--interactive {
+      cursor: pointer;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .project-card--interactive:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .project-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .project-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      background: rgba(240, 90, 46, 0.14);
+      border: 1px solid rgba(240, 90, 46, 0.3);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .project-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .project-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-card-role {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .project-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(240, 90, 46, 0.45);
+      background: rgba(240, 90, 46, 0.14);
+      color: #FFFFFF;
+      font-family: var(--font-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .project-card--interactive:hover .project-cta-btn,
+    .project-cta-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Modale détaillée de projet */
+    .project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .project-modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: min(980px, 100%);
+      min-width: 0;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(240, 90, 46, 0.3);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-modal-backdrop.active .project-modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .project-modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background: #141414;
+      min-width: 0;
+    }
+
+    .project-modal-header > div {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .project-modal-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .project-modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .project-modal-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
       line-height: 1.45;
+    }
+
+    .project-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 24px;
+      background: #121212;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .project-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .project-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-width: 0;
+    }
+
+    .project-kpi-value {
+      font-family: 'Outfit', var(--font-main);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .project-kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .project-detail-section {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .project-detail-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    .project-detail-heading svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .project-detail-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .project-detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .project-detail-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .project-detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-detail-list li strong {
+      color: #FFFFFF;
+    }
+
+    .project-figure {
+      margin-top: 14px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .project-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .project-figure figcaption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #333333;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .project-tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .project-tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-strong);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .project-status-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+
+    .project-status-box {
+      background: #151515;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .project-status-box--tested {
+      border-color: rgba(240, 90, 46, 0.45);
+    }
+
+    .project-status-box--proposed {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .project-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .project-status-pill--tested {
+      background: rgba(240, 90, 46, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(240, 90, 46, 0.35);
+    }
+
+    .project-status-pill--proposed {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .project-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .project-metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 480px;
+    }
+
+    .project-metrics-table th,
+    .project-metrics-table td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-metrics-table th {
+      background: #181818;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .project-metrics-table td {
+      color: var(--text-muted);
+    }
+
+    .project-metrics-table tr.row-champion td {
+      background: rgba(240, 90, 46, 0.1);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .project-metrics-table tr:last-child td {
+      border-bottom: none;
     }
 
     /* ==========================================================================
@@ -1492,6 +1909,39 @@
         padding: 22px;
       }
 
+      .project-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-status-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .project-modal-backdrop {
+        padding: 10px;
+      }
+
+      .project-modal-dialog {
+        max-width: calc(100vw - 20px);
+      }
+
+      .project-modal-header {
+        padding: 14px 16px;
+      }
+
+      .project-modal-title {
+        font-size: 15.5px;
+      }
+
+      .project-modal-body {
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .project-detail-section {
+        padding: 16px;
+      }
+
       .site-footer {
         flex-direction: column;
         gap: 12px;
@@ -1777,6 +2227,45 @@
           <div class="project-content">
             <h3 class="project-title">Pilotage KPI & reporting</h3>
             <p class="project-desc">Dashboard de suivi Excel et rapport d'analyse PowerPoint.</p>
+          </div>
+        </article>
+
+        <!-- Projet 6 : Projet IA — Commune de Kandi-Ville -->
+        <article
+          class="project-card project-card--interactive"
+          role="button"
+          tabindex="0"
+          aria-haspopup="dialog"
+          aria-controls="projectModalBackdrop"
+          onclick="openProjectModal()"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProjectModal(); }"
+        >
+          <div class="project-number" aria-hidden="true">06</div>
+          <div class="project-content">
+            <div class="project-card-top">
+              <h3 class="project-title" style="margin-bottom: 0;">Tri et réponse automatisés aux requêtes citoyennes (Kandi-Ville)</h3>
+              <span class="project-meta-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Sept. 2026 · IA appliquée
+              </span>
+            </div>
+            <p class="project-desc">
+              Conception et évaluation d'un prototype hybride combinant classification automatique de texte (NLP sous Orange 3) et assistant documentaire ancré (RAG sous NotebookLM) dans un cadre expérimental fictif pour la commune de Kandi-Ville. Projet réalisé en équipe dans le cadre de la formation « Intelligence Artificielle : Fondamentaux et Applications » (CRTN / Université de Parakou / AUF-FOAD, formateur : Dr Fréjus LALEYE).
+            </p>
+            <div class="project-tags" aria-label="Mots-clés du projet">
+              <span class="project-tag">NLP / TF-IDF</span>
+              <span class="project-tag">Orange 3</span>
+              <span class="project-tag">RAG / NotebookLM</span>
+              <span class="project-tag">Human-in-the-Loop</span>
+              <span class="project-tag">Audit de biais</span>
+            </div>
+            <div class="project-card-footer">
+              <span class="project-card-role">Rôle : Chef du Groupe 1 (sujet A) · Projet en équipe</span>
+              <button type="button" class="project-cta-btn" onclick="event.stopPropagation(); openProjectModal();">
+                Voir les détails
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </button>
+            </div>
           </div>
         </article>
       </div>
@@ -2245,6 +2734,234 @@
   </div>
 
   <!-- ==========================================================================
+       MODAL / VUE DÉTAILLÉE PROJET 06 : KANDI-VILLE (IA / NLP / RAG)
+       ========================================================================== -->
+  <div class="project-modal-backdrop" id="projectModalBackdrop" onclick="closeProjectModal(event)" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-dialog" onclick="event.stopPropagation()">
+      <div class="project-modal-header">
+        <div>
+          <div class="project-modal-eyebrow">Projet 06 · Formation IA (CRTN / Université de Parakou / AUF-FOAD) · Sept. 2026</div>
+          <h2 class="project-modal-title" id="projectModalTitle">Tri et réponse automatisés aux requêtes citoyennes de la commune de Kandi-Ville</h2>
+          <p class="project-modal-sub">Formateur : Dr Fréjus LALEYE · Rôle : Chef du Groupe 1 (sujet A), projet réalisé en équipe</p>
+        </div>
+        <button type="button" class="cert-modal-close" id="projectModalCloseBtn" onclick="closeProjectModal()" aria-label="Fermer la fiche détaillée du projet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="project-modal-body">
+        <!-- Indicateurs clés mesurés -->
+        <div class="project-kpi-grid" aria-label="Indicateurs clés de l'expérimentation">
+          <div class="project-kpi-card">
+            <div class="project-kpi-value">500</div>
+            <div class="project-kpi-label">Requêtes anonymisées · 6 catégories · Accord 83,8 %</div>
+          </div>
+          <div class="project-kpi-card">
+            <div class="project-kpi-value">66,5 %</div>
+            <div class="project-kpi-label">F1 pondéré champion (Régression Logistique · AUC 89,5 %)</div>
+          </div>
+          <div class="project-kpi-card">
+            <div class="project-kpi-value">3,9 / 2,5 pts</div>
+            <div class="project-kpi-label">Écarts mesurés fuite (origine) &amp; biais (arrondissement) &lt; 15 pts</div>
+          </div>
+          <div class="project-kpi-card">
+            <div class="project-kpi-value">100 % (5/5)</div>
+            <div class="project-kpi-label">Test de refus hors corpus sous NotebookLM sans hallucination</div>
+          </div>
+        </div>
+
+        <!-- 1. Contexte et problème -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Contexte et problème
+          </h3>
+          <p class="project-detail-text">
+            La commune de Kandi-Ville sert de <strong>cadre fictif d'expérimentation</strong> pour l'automatisation des services publics locaux. Le secrétariat général reçoit continuellement des requêtes citoyennes en français courant via cinq canaux hétérogènes (guichet, WhatsApp, téléphone, courrier papier, formulaire en ligne). Souvent concis, approximatifs ou sans objet explicite, ces messages engorgent le tri manuel, allongent les délais de traitement et occasionnent des erreurs d'aiguillage.
+          </p>
+          <p class="project-detail-text" style="margin-top: 8px;">
+            <strong>Question traitée :</strong> peut-on, à partir du seul texte d'une requête citoyenne, l'orienter automatiquement vers le bon service municipal avec une fiabilité suffisante et fournir à l'agent un projet de réponse fondé strictement sur les documents officiels de la commune, sans jamais inventer de règle inexistante ?
+          </p>
+        </section>
+
+        <!-- 2. Objectifs -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            Objectifs
+          </h3>
+          <ul class="project-detail-list">
+            <li>Constituer et annoter un corpus anonymisé de <strong>500 requêtes citoyennes</strong> selon une taxonomie officielle de <strong>6 catégories exclusives</strong> (<code>VOIRIE</code>, <code>EAU_ENERGIE</code>, <code>ETAT_CIVIL</code>, <code>FISCALITE</code>, <code>COMMERCE</code>, <code>SECURITE_NUISANCE</code>).</li>
+            <li>Entraîner, comparer et auditer (absence de fuite de données et équité territoriale) plusieurs classifieurs NLP supervisés.</li>
+            <li>Évaluer un assistant documentaire (RAG) adossé à un fonds clos de <strong>7 documents réglementaires fictifs</strong>, capable de citer ses sources et de refuser de répondre hors corpus.</li>
+            <li>Exclure strictement toute décision automatisée autonome en maintenant l'agent humain dans la boucle de validation (<strong>Human-in-the-Loop</strong>).</li>
+          </ul>
+        </section>
+
+        <!-- 3. Méthode -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Méthode (réalisée et testée)
+          </h3>
+          <ul class="project-detail-list">
+            <li><strong>Corpus &amp; nettoyage :</strong> jeu de données CSV (UTF-8) de 500 requêtes en français (10 à 60 mots observés, 0 valeur manquante, 1 coquille d'arrondissement corrigée, anonymisation stricte sans noms ni numéros de téléphone), réparties équitablement sur 6 catégories (83–84 messages chacune), 4 arrondissements fictifs (125 chacun) et 5 canaux (100 chacun). Provenance mixte : 38,4 % de situations réelles anonymisées et reformulées (192) et 61,6 % de messages synthétiques (308). Double annotation avec un taux d'accord inter-annotateurs de <strong>83,8 %</strong>.</li>
+            <li><strong>Chaîne NLP (Volet 1) :</strong> prétraitement sous Orange 3 (passage en minuscules, suppression des accents Unicode NFD, tokenisation par expression régulière <code>\w+</code>, filtrage des mots vides français et formules administratives neutres, sans racinisation ni lemmatisation pour préserver les termes techniques municipaux), vectorisation <strong>TF-IDF</strong>, puis évaluation par <strong>validation croisée stratifiée en 5 blocs</strong> (400 requêtes d'entraînement / 100 de test par pli) en isolant les métadonnées pour prévenir toute fuite.</li>
+            <li><strong>Assistant documentaire RAG (Volet 2) :</strong> configuration d'un espace NotebookLM sur un fonds clos de 7 arrêtés et règlements fictifs adaptés au contexte béninois, soumis à une campagne de <strong>15 questions d'évaluation</strong> (10 dans le corpus et 5 hors corpus pour tester le refus).</li>
+          </ul>
+
+          <figure class="project-figure">
+            <img
+              src="assets/projects/kandi-workflow-orange3.jpg"
+              alt="Schéma du flux de traitement NLP sous Orange 3 : chargement du fichier CSV, correction de domaine, prétraitement textuel, vectorisation Bag of Words TF-IDF, validation croisée en 5 blocs sur Constant, Naive Bayes, Régression Logistique et SVM, matrice de confusion et audits de fuite et de biais"
+              width="960"
+              height="406"
+              loading="lazy"
+              decoding="async"
+            >
+            <figcaption>Flux expérimental NLP conçu et exécuté sous Orange 3 (prétraitement, TF-IDF, validation croisée 5 blocs, matrice de confusion et audits par sous-groupes).</figcaption>
+          </figure>
+        </section>
+
+        <!-- 4. Outils réellement utilisés -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            Outils réellement utilisés
+          </h3>
+          <div class="project-tools-grid">
+            <span class="project-tool-pill">Orange 3 (Text Mining)</span>
+            <span class="project-tool-pill">TF-IDF / Bag of Words</span>
+            <span class="project-tool-pill">Filtrage NLTK / Orange</span>
+            <span class="project-tool-pill">Régression Logistique, Naive Bayes, SVM</span>
+            <span class="project-tool-pill">NotebookLM (RAG · Gemini)</span>
+            <span class="project-tool-pill">Claude &amp; ChatGPT (appui rédactionnel &amp; idéation vérifiés par l'équipe)</span>
+            <span class="project-tool-pill">Fichiers CSV (UTF-8)</span>
+          </div>
+        </section>
+
+        <!-- 5. Résultats mesurés vs Recommandations proposées -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Résultats mesurés et recommandations proposées
+          </h3>
+
+          <div class="project-table-wrap">
+            <table class="project-metrics-table">
+              <thead>
+                <tr>
+                  <th>Modèle (Orange 3 · 5-fold CV)</th>
+                  <th>AUC</th>
+                  <th>Exactitude (CA)</th>
+                  <th>F1-Score</th>
+                  <th>Précision</th>
+                  <th>Rappel</th>
+                  <th>MCC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Référence naïve (Constant)</td>
+                  <td>0,492</td>
+                  <td>16,4 %</td>
+                  <td>10,2 %</td>
+                  <td>8,1 %</td>
+                  <td>16,4 %</td>
+                  <td>-0,005</td>
+                </tr>
+                <tr class="row-champion">
+                  <td>Régression Logistique (L2, C=1.0) — Champion</td>
+                  <td>0,895</td>
+                  <td>66,0 %</td>
+                  <td>66,5 %</td>
+                  <td>69,7 %</td>
+                  <td>66,0 %</td>
+                  <td>0,599</td>
+                </tr>
+                <tr>
+                  <td>Naive Bayes (Multinomial, alpha=1.0)</td>
+                  <td>0,893</td>
+                  <td>62,6 %</td>
+                  <td>62,7 %</td>
+                  <td>66,8 %</td>
+                  <td>62,6 %</td>
+                  <td>0,563</td>
+                </tr>
+                <tr>
+                  <td>SVM (Noyau linéaire, C=1.0)</td>
+                  <td>0,852</td>
+                  <td>51,2 %</td>
+                  <td>50,3 %</td>
+                  <td>51,7 %</td>
+                  <td>51,2 %</td>
+                  <td>0,418</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="project-status-split">
+            <div class="project-status-box project-status-box--tested">
+              <span class="project-status-pill project-status-pill--tested">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Réalisé et mesuré (expérimentation)
+              </span>
+              <ul class="project-detail-list">
+                <li><strong>Orientation sur 500 requêtes :</strong> 330 requêtes correctement classées (66,0 % d'exactitude). Haute précision sur <code>FISCALITE</code> (91,2 %) et <code>EAU_ENERGIE</code> (90,4 %) ; fort rappel sur <code>EAU_ENERGIE</code> (79,5 %) et <code>ETAT_CIVIL</code> (77,4 %).</li>
+                <li><strong>Erreurs identifiées :</strong> attraction vers <code>ETAT_CIVIL</code> (147 prédictions pour 84 réelles, 82 faux positifs liés aux formules administratives génériques) et 13 confusions croisées <code>VOIRIE</code> / <code>EAU_ENERGIE</code>.</li>
+                <li><strong>Audits fuite &amp; biais :</strong> écart de <strong>3,9 pts</strong> entre messages synthétiques (F1 = 63,6 %) et réels anonymisés (59,7 %) ; écart de <strong>2,5 pts</strong> entre Donwari (57,2 %) et Angaradébou (54,7 %) — tous deux sous le seuil critique de 15 points.</li>
+                <li><strong>Assistant RAG (NotebookLM) :</strong> <strong>100 % de conformité</strong> sur les 10 questions du corpus et <strong>5/5 refus sans hallucination</strong> hors corpus, après correction d'une hallucination détectée lors d'un essai préalable (horaire générique absent du texte source).</li>
+              </ul>
+            </div>
+
+            <div class="project-status-box project-status-box--proposed">
+              <span class="project-status-pill project-status-pill--proposed">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                Proposé / recommandé (non déployé)
+              </span>
+              <ul class="project-detail-list">
+                <li><strong>Pré-aiguillage assisté :</strong> intégration envisagée du classifieur au secrétariat général avec validation ou réorientation obligatoire par l'agent d'accueil (Human-in-the-Loop).</li>
+                <li><strong>Pré-rédaction documentaire :</strong> mise à disposition envisagée de l'assistant NotebookLM aux 6 services pour générer des projets de réponse soumis à relecture et signature.</li>
+                <li><strong>Déroutage d'urgence :</strong> mise en place recommandée d'un filtre préalable par mots-clés critiques (<em>câble rompu, agression, incendie</em>) vers la Police Municipale avant classification.</li>
+                <li><strong>Conditions de mise en production :</strong> hébergement souverain conforme à la réglementation <strong>APDP</strong>, formation des agents et enrichissement continu du corpus (dont ajout de bi-grammes).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Limites et garde-fous -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Limites et garde-fous éthiques
+          </h3>
+          <ul class="project-detail-list">
+            <li>Corpus expérimental limité à 500 requêtes rédigées uniquement en français (hors langues nationales parlées à Kandi : Bariba, Dendi) et ne dépassant pas 60 mots.</li>
+            <li>Absence de prise en compte des pièces jointes ou photographies citoyennes et d'analyse sémantique profonde au-delà de 3 demandes simultanées.</li>
+            <li>Dépendance aux mises à jour régulières des textes réglementaires municipaux et vigilance critique sur les erreurs d'orientation impliquant des urgences (ex. <code>SECURITE_NUISANCE</code> ou <code>EAU_ENERGIE</code> orientées vers <code>ETAT_CIVIL</code>).</li>
+            <li><strong>Trois interdictions strictes posées :</strong> aucun envoi automatique sans relecture et signature humaine, aucune décision réglementaire autonome par l'IA, et aucun traitement automatisé des urgences sécuritaires vitales.</li>
+          </ul>
+        </section>
+
+        <!-- 7. Mon rôle -->
+        <section class="project-detail-section">
+          <h3 class="project-detail-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+            Mon rôle — Chef du Groupe 1 (sujet A, projet en équipe)
+          </h3>
+          <ul class="project-detail-list">
+            <li>Coordination générale de l'équipe, cadrage du problème, animation de la réunion de lancement, validation de la taxonomie à 6 classes, gestion du calendrier et contrôle qualité global.</li>
+            <li>Arbitrage des désaccords d'annotation sur 80 messages (priorisation sur les requêtes hybrides) et vérification de l'encodage UTF-8 et du prétraitement initial sous Orange 3.</li>
+            <li>Co-construction du flux NLP sous Orange 3 (vectorisation TF-IDF, entraînement et comparaison des 3 classifieurs, matrice de confusion) et organisation des audits de fuite de données et de biais territorial.</li>
+            <li>Consolidation du rapport final (résumé exécutif, conclusion, recommandations) et préparation de la soutenance.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
        MODAL / LIGHTBOX POUR LES CERTIFICATS & ATTESTATIONS
        ========================================================================== -->
   <div class="cert-modal-backdrop" id="certModalBackdrop" onclick="closeCertModal(event)" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
@@ -2364,10 +3081,42 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && certModalBackdrop.classList.contains('active')) {
-        closeCertModal();
+      if (e.key === 'Escape') {
+        if (certModalBackdrop.classList.contains('active')) {
+          closeCertModal();
+        }
+        if (projectModalBackdrop && projectModalBackdrop.classList.contains('active')) {
+          closeProjectModal();
+        }
       }
     });
+
+    // 4b. Modal Vue Détaillée Projet (Kandi-Ville)
+    const projectModalBackdrop = document.getElementById('projectModalBackdrop');
+    const projectModalCloseBtn = document.getElementById('projectModalCloseBtn');
+    let lastProjectTrigger = null;
+
+    function openProjectModal() {
+      if (!projectModalBackdrop) return;
+      lastProjectTrigger = document.activeElement;
+      projectModalBackdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      const bodyEl = projectModalBackdrop.querySelector('.project-modal-body');
+      if (bodyEl) bodyEl.scrollTop = 0;
+      if (projectModalCloseBtn) projectModalCloseBtn.focus();
+    }
+
+    function closeProjectModal(e) {
+      if (!projectModalBackdrop) return;
+      if (e && e.target !== projectModalBackdrop && !e.target.closest('#projectModalCloseBtn')) {
+        return;
+      }
+      projectModalBackdrop.classList.remove('active');
+      document.body.style.overflow = '';
+      if (lastProjectTrigger && typeof lastProjectTrigger.focus === 'function') {
+        lastProjectTrigger.focus();
+      }
+    }
 
     // 5. Parallaxe très légère sur le portrait hero au mouvement de la souris (desktop)
     const heroPhotoWrapper = document.getElementById('heroPhotoWrapper');
